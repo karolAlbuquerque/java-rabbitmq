@@ -18,6 +18,7 @@ Projeto Java com RabbitMQ usando `Headers Exchange` chamado `Cardapio` e quatro 
 - `docker-compose.yml`: sobe o RabbitMQ com painel web
 - `src/main/java/br/com/karol/rabbitmq/RabbitMqConfig.java`: conexao, exchange, filas e bindings
 - `src/main/java/br/com/karol/rabbitmq/CardapioPublisher.java`: publica as 4 mensagens
+- `src/main/java/br/com/karol/rabbitmq/CardapioConsumer.java`: consome e exibe as mensagens das filas
 - `src/main/java/br/com/karol/rabbitmq/CardapioValidation.java`: consome e valida se cada fila recebeu o esperado
 
 ## Como subir o RabbitMQ
@@ -77,6 +78,16 @@ Esse comando:
 - limpa as filas para manter o teste deterministico
 - envia as quatro mensagens
 
+## Como executar o consumer
+
+Depois de publicar, execute:
+
+```bash
+mvn exec:java -Dexec.mainClass=br.com.karol.rabbitmq.CardapioConsumer
+```
+
+Esse comando consome as mensagens das quatro filas e mostra no console o que cada fila recebeu.
+
 ## Como validar o recebimento
 
 Depois de publicar, execute:
@@ -125,6 +136,7 @@ Antes da validacao por consumo, a contagem esperada e:
 docker compose up -d
 mvn clean package
 mvn exec:java -Dexec.mainClass=br.com.karol.rabbitmq.CardapioPublisher
+mvn exec:java -Dexec.mainClass=br.com.karol.rabbitmq.CardapioConsumer
 mvn exec:java -Dexec.mainClass=br.com.karol.rabbitmq.CardapioValidation
 docker compose down
 ```
